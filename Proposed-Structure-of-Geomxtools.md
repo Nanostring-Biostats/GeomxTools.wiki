@@ -1,5 +1,5 @@
 
-## DCCset object related functions
+## Geomxset object related functions
 - class
   - option to be decided: add coercion from DSP-DA matrices to DCCset
 - read DCC 
