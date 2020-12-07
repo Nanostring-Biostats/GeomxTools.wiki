@@ -28,7 +28,8 @@ Matrices  - option to be decided: allow input for matrices from DSP-DA download 
 
 ### NGS QC
 - AOI QC 
-  - NegProbe counts vs Q3 counts and NegProbe counts vs Q3 to NegProbe Ratio scatter plots
+  - NegProbe counts vs Q9 counts and NegProbe counts vs Q9 to NegProbe Ratio scatter plots
+    - input: quantile to use (defaults to Q9)
   - NegProbe Counts vs Number of Segments
   - Backgound QC for CTA spike-ins
   - remove AOI function
@@ -41,7 +42,7 @@ Matrices  - option to be decided: allow input for matrices from DSP-DA download 
   - remove AOI function
 - Probe QC - identify poor performing probes by computing signal (AOI data) to background (IgG geomean) ratio per target 
   - remove Probe
- - Target QC (?)
+
 - QC Plots: to be decided: do we put these in one function or together with the QC
   - AOI QC Plots
     - bar plots for AOI vs log2 (IgG or HK)  geomean colored by scan ID and AOI Type 
@@ -72,10 +73,10 @@ Matrices option to be decided: allow input for matrices from DSP-DA download (i.
 
 ### NGS normalization
   - Q3 normalization
-    - Q3 norm with background
+    - Q3 norm with background subtraction
   - Background norm
     - Background norm with background subtraction
-  - area or nuclei scaling norm (not recommended)
+  - area or nuclei scaling norm 
   - Compare normalization 
     - heatmap
     - PCA plots
