@@ -9,13 +9,14 @@
 - validity
 
 ## Data Exploratory visualization functions
- - space plots
- - SNR for every gene per AOI heatmap with proportion of detected genes per AOI
+autoplot.NanoStringGeomxSet <- #wrapper function for plots for GeomxTools
+ spaceplot - space plots
+ SNRheatmap - SNR for every gene per AOI heatmap with proportion of detected genes per AOI
 
 
 ## QC Related Functions
 Inputs can be:
-DCCsets
+NanoStringGeomxSet
 
 Matrices  - option to be decided: allow input for matrices from DSP-DA download (i.e. SegmentProperties, TargetProperties, TargetCountMatrix)
 
