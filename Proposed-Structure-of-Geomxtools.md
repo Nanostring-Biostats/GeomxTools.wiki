@@ -11,9 +11,12 @@
 ## Data Exploratory visualization functions
 autoplot.NanoStringGeomxSet <- #wrapper function for plots for GeomxTools
 
- * spaceplot - space plots
- * SNRheatmap - SNR for every gene per AOI heatmap with proportion of detected genes per AOI
+ * spaceplot - call to spaceplot.R
+ * SNRheatmap - call to heatmapSNR for every gene per AOI heatmap with proportion of detected genes per AOI
 
+QC Plots
+* AOI QC Scatter plot - see AOI QC section
+* 
 
 ## QC Related Functions
 Inputs can be:
