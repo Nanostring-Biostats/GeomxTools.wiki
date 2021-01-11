@@ -1,5 +1,5 @@
 
-## Geomxset object related functions
+## NanoStringGeomxset object related functions
 - class
   - option to be decided: add coercion from DSP-DA matrices to DCCset
 - read DCC 
@@ -10,8 +10,9 @@
 
 ## Data Exploratory visualization functions
 autoplot.NanoStringGeomxSet <- #wrapper function for plots for GeomxTools
- spaceplot - space plots
- SNRheatmap - SNR for every gene per AOI heatmap with proportion of detected genes per AOI
+
+ * spaceplot - space plots
+ * SNRheatmap - SNR for every gene per AOI heatmap with proportion of detected genes per AOI
 
 
 ## QC Related Functions
