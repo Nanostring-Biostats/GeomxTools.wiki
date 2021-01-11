@@ -15,6 +15,9 @@ Plots
 > QC plots
 > > AOI 
 
+
+- NanoStringGeomxSet-qc.R wrapper function for QC
+
 - NanoStringGeomxSet-normalize.R
-- NanoStringGeomxSet-qc.R
+
 
