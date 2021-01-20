@@ -1,10 +1,12 @@
-NanoStringGeomxSet
+## NanoStringGeomxSet
 - NanoStringGeomxSet-subset.R write methods for subsetting NanoStringGeomxSet or test if we can just inherit from nctools?
 >negative probes, etc. See RCCset subset function
 - NanoStringGeomxSet-munge.R  see if the existing method for RCCset is applicable for geomxset or need to write new
 - NanoStringGeomSet-summary.R 
-- NanoStringGeomxSet-utils.R - write helper functions here as needed
+- NanoStringGeomxSet-utils.R - write helper functions here as needed (example: background subtraction)
 - writeNanoStringGeomxSet.R - we have this in nctools, not sure if there is a use case for geomxtools
+- Check/test ggplot.NanoStringRccSet from NC tools if it works with GeomxSet
+- Check/test NanoStringGeomxSet-accessors.R if it has all the accessors for new data types needed for the GeomxSet (add to vignette)
 - additional method in NanoStringGeomxSet-class.R for matrix inputs from DSP-DA 
 
 
@@ -19,7 +21,7 @@ plexset - should be same as NGS. Add an extra column for plexset.  (to be added 
 Note: Ask Melod or DSP team on how to check if data from Geomx is plexset
 
 
-Plots
+## Plots
 autoplot.R - wrapper function to call the plotting functions to be included in geomx. 
 All plots should be in one .R file to keep modularization
 
@@ -32,8 +34,16 @@ All plots should be in one .R file to keep modularization
 > > To be determined which plots we want to include in the package.
 > > Essential QC plots:
 AOI QC plots:
-- makes sure we flag those failing samples
+- make sure we reflect the flags for failing samples
 
+> Normalization plot
+Compare normalization plots
+heatmap
+PCA plots
+
+
+
+## QC
 - NanoStringGeomxSet-qc.R wrapper function for QC - to setQCFlags for GeomxSet for 
 QCtype c(probe, AOI, target)
 assaytype c(RNA, protein, others)
@@ -55,18 +65,45 @@ GeomxSet-targetQC Function
 - input: type: score test or LOQ,  threshold (p-value, LOQ threshold)
 - output: object with QC flags set for those that failed target QC
 
+## Normalization
 
 - NanoStringGeomxSet-normalize.R
-
+modularize based on object and data type. 
+Calls specific .R file for each data_type = c(RNA, protein)  
+and norm method = 
 NGS normalization
 Q3 normalization
-Q3 norm with background subtraction
-Background norm
-Background norm with background subtraction
-area or nuclei scaling norm
-Compare normalization
-heatmap
-PCA plots
+Background norm 
+Lei's method
+Area or nuclei scaling norm
+
+For protein: 
+norm_method =
+Housekeeper norm
+IgG norm
+area norm
+
+
+Example: 
+
+setGeneric("normalize", signature=c("object", "data_type") ,
+  function(object, data_type="RNA", norm_method="Q3", ...) standardGeneric("normalize"))
+
+setMethod("normalize",c("NanoStringGeomxSet", "RNA") ,  
+  function(object, data_type, norm_method ...) {
+  run_norm(object, data_type, norm_method)
+})
+
+setMethod("normalize",c("NanoStringGeomxSet", "protein") ,  
+  function(object, data_type, ...) standardGeneric("normalize"))
+
+setMethod("normalize",c("NanoStringGeomxSet", "plexset") ,  
+  function(object, data_type, ...) standardGeneric("normalize"))
+
+setGeneric("run_norm", signature= "norm_method"),
+  function(
+
+
 
 
 
