@@ -4,11 +4,10 @@
 - NanoStringGeomxSet-munge.R  see if the existing method for RCCset is applicable for geomxset or need to write new
 - NanoStringGeomSet-summary.R 
 - NanoStringGeomxSet-utils.R - write helper functions here as needed (example: background subtraction)
-- writeNanoStringGeomxSet.R - we have this in nctools, not sure if there is a use case for geomxtools
 - Check/test ggplot.NanoStringRccSet from NC tools if it works with GeomxSet
 - Check/test NanoStringGeomxSet-accessors.R if it has all the accessors for new data types needed for the GeomxSet (add to vignette)
 - additional method in NanoStringGeomxSet-class.R for matrix inputs from DSP-DA 
-
+- writeNanoStringGeomxSet.R - we have this in nctools, need to write geomxtools specific
 
 Other Data types:
 
