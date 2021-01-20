@@ -85,23 +85,32 @@ area norm
 
 Example: 
 
-setGeneric("normalize", signature=c("object", "data_type") ,
-  function(object, data_type="RNA", norm_method="Q3", ...) standardGeneric("normalize"))
+setGeneric("normalize", signature=c("object", "norm_method"),
+  function(object, norm_method, data_type, ...) standardGeneric("normalize"))
 
-setMethod("normalize",c("NanoStringGeomxSet", "RNA") ,  
-  function(object, data_type, norm_method ...) {
-  run_norm(object, data_type, norm_method)
+setMethod("normalize", c("NanoStringGeomxSet", "Q3"),  
+  function(object, norm_method, data_type="RNA", ...) {
+  run_Q3(object, data_type)
 })
 
-setMethod("normalize",c("NanoStringGeomxSet", "protein") ,  
-  function(object, data_type, ...) standardGeneric("normalize"))
+setMethod("normalize",c("NanoStringGeomxSet", "Lei_mod") ,  
+  function(object, norm_method, data_type="RNA", ...) {
+  run_Lei(object, data_type)
+})
 
-setMethod("normalize",c("NanoStringGeomxSet", "plexset") ,  
-  function(object, data_type, ...) standardGeneric("normalize"))
+setMethod("normalize",c("NanoStringGeomxSet", "neg_norm") ,  
+  function(object, norm_method, data_type="RNA", ...) {
+  run_neg_norm(object, data_type)
+})
 
-setGeneric("run_norm", signature= "norm_method"),
-  function(
 
+setGeneric("run_Q3", signature= "data_type"),
+  function(object, data_type) standardGeneric("normalize"))
+
+setMethod("run_Q3", "RNA"),
+  function(object, data_type) {
+  #RNA Q3 norm steps
+})
 
 
 
