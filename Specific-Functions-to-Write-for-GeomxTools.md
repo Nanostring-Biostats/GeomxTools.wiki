@@ -1,5 +1,5 @@
 ## NanoStringGeomxSet
-- NanoStringGeomxSet-subset.R write methods for subsetting NanoStringGeomxSet or test if we can just inherit from nctools?
+- NanoStringGeomxSet-subset.R write methods for subsetting NanoStringGeomxSet that are not in NCTools
 >negative probes, etc. See RCCset subset function
 - NanoStringGeomxSet-munge.R  see if the existing method for RCCset is applicable for geomxset or need to write new
 - NanoStringGeomSet-summary.R 
