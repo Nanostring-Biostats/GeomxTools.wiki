@@ -57,7 +57,7 @@ GeomxSet-AOIQC Function
 GeomxSet-probeQC Function
 - Set probeQC_flags (featureData) for for failed samples
 - input: 
-- output: object with QC flags set for those that failed AOI QC
+- output: object with QC flags set for those that failed Probe QC
 
 GeomxSet-targetQC Function
 - Set targetQC_flags (featureData) for for failed samples
