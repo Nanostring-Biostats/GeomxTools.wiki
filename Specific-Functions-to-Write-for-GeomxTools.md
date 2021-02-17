@@ -90,27 +90,15 @@ setGeneric("normalize", signature=c("object", "norm_method"),
 
 setMethod("normalize", c("NanoStringGeomxSet", "Q3"),  
   function(object, norm_method, data_type="RNA", ...) {
-  run_Q3(object, data_type)
+    normed_data <- switch(norm_method,
+      "Q3" <- Q3_norm(object, data_type=data_type),
+      "neg" <- neg_norm(object, data_type=data_type),
+      "hk" <- hk_norm(object, data_type=data_type))
 })
 
-setMethod("normalize",c("NanoStringGeomxSet", "Lei_mod") ,  
-  function(object, norm_method, data_type="RNA", ...) {
-  run_Lei(object, data_type)
-})
-
-setMethod("normalize",c("NanoStringGeomxSet", "neg_norm") ,  
-  function(object, norm_method, data_type="RNA", ...) {
-  run_neg_norm(object, data_type)
-})
-
-
-setGeneric("run_Q3", signature= "data_type"),
-  function(object, data_type) standardGeneric("normalize"))
-
-setMethod("run_Q3", "RNA"),
-  function(object, data_type) {
-  #RNA Q3 norm steps
-})
+run_Q3 <- function(object, data_type) {
+#run Q3 steps
+}
 
 
 
