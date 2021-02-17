@@ -85,11 +85,10 @@ area norm
 
 Example: 
 
-setGeneric("normalize", signature=c("object", "norm_method"),
-  function(object, norm_method, data_type, ...) standardGeneric("normalize"))
+You don't need set generic, this is already in NCTools
 
-setMethod("normalize", c("NanoStringGeomxSet", "Q3"),  
-  function(object, norm_method, data_type="RNA", ...) {
+setMethod("normalize", "NanoStringGeomxSet",  
+  function(object, norm_method="Q3", data_type="RNA", ...) {
     normed_data <- switch(norm_method,
       "Q3" <- Q3_norm(object, data_type=data_type),
       "neg" <- neg_norm(object, data_type=data_type),
